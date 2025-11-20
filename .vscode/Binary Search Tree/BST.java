@@ -1,0 +1,55 @@
+//package .vscode.Binary Search Tree;
+
+public class BST {
+    static class Node{
+        int data;
+        Node left;
+       Node right;
+        
+        //Constructor for intialize the data
+        public Node(int data){
+            this.data = data;
+            
+        }
+     }
+     public static Node insert(Node root, int val){
+        if(root == null)
+        {
+            root = new Node(val);
+            return root;
+        }
+         //Inserting in Leftsubree
+        if(root.data > val)
+        {
+         root.left = insert(root.left, val);
+         //Inserting in Rightsubtree
+        }else{
+         root.right =  insert(root.right, val);
+        }
+
+        return root;
+     }
+
+     public static void inorder(Node root){
+        //base case
+
+        if(root == null)  return;
+
+        inorder(root.left);
+        System.out.print(root.data + " ");
+        inorder(root.right);
+     }
+    public static void main(String args[]){
+        int values[] = {1,2,3,4,5,6,7,8,9,10};
+      Node root = null;
+
+      for(int i = 0; i < values.length; i++)
+      {
+        root = insert(root, values[i]);
+
+      }
+        inorder(root);
+        
+    }
+    
+}
